@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">T&amp;T Helper App</string>
+    <string name="welcome_message">Welcome Darren!</string>
+    <string name="ordering_calculator">Ordering Calculator</string>
+    <string name="manage_dishes">Manage Dishes</string>
+    <string name="manage_inventory">Manage Inventory</string>
+    <string name="manage_employees">Manage Employees</string>
+</resources>
