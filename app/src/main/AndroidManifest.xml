@@ -11,15 +11,46 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.TTHelperApp">
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".EmployeeListActivity"
+            android:label="Employee Directory"
+            android:parentActivityName=".MainActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".MainActivity" />
+        </activity>
+
+        <activity
+            android:name=".EmployeeDetailActivity"
+            android:label="Employee Details"
+            android:parentActivityName=".EmployeeListActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".EmployeeListActivity" />
+        </activity>
+
+        <activity
+            android:name=".AddEmployeeActivity"
+            android:label="Add New Employee"
+            android:parentActivityName=".EmployeeListActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".EmployeeListActivity" />
+        </activity>
+
     </application>
 
 </manifest>
