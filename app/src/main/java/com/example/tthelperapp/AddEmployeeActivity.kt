@@ -17,12 +17,9 @@ import kotlinx.coroutines.withContext
 class AddEmployeeActivity : AppCompatActivity() {
 
     // Initialize the database
-    private val db by lazy {
-        Room.databaseBuilder(
-            applicationContext,
-            AppDatabase::class.java, "employee-database"
-        ).build()
-    }
+    private val database by lazy { AppDatabase.getDatabase(this) }
+    private val inventoryDao by lazy { database.inventoryDao() }
+    private val employeeDao by lazy { database.employeeDao() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,7 +47,7 @@ class AddEmployeeActivity : AppCompatActivity() {
 
                 // SAVE TO DATABASE IN BACKGROUND
                 lifecycleScope.launch(Dispatchers.IO) {
-                    db.employeeDao().insertEmployee(newEmployee)
+                    employeeDao.insertEmployee(newEmployee)
 
                     // Switch to Main thread to finish the activity
                     withContext(Dispatchers.Main) {

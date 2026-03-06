@@ -24,9 +24,15 @@ class MainActivity : AppCompatActivity() {
         }
 
         val manageEmployeeButton: Button = findViewById(R.id.button_manage_employee)
+        val manageInventoryButton: Button = findViewById(R.id.button_manage_inventory)
 
         manageEmployeeButton.setOnClickListener {
             val intent = Intent(this, EmployeeListActivity::class.java)
+            startActivity(intent)
+        }
+
+        manageInventoryButton.setOnClickListener {
+            val intent = Intent(this, InventoryListActivity::class.java )
             startActivity(intent)
         }
     }

@@ -3,7 +3,6 @@ package com.example.tthelperapp
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -27,12 +26,9 @@ class EmployeeDetailActivity : AppCompatActivity() {
     private var employee: Employee? = null
 
     // 1. Initialize Database
-    private val db by lazy {
-        Room.databaseBuilder(
-            applicationContext,
-            AppDatabase::class.java, "employee-database"
-        ).build()
-    }
+    private val database by lazy { AppDatabase.getDatabase(this) }
+    private val inventoryDao by lazy { database.inventoryDao() }
+    private val employeeDao by lazy { database.employeeDao() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,7 +65,7 @@ class EmployeeDetailActivity : AppCompatActivity() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.detail_menu, menu)
+        menuInflater.inflate(R.menu.employee_detail_menu, menu)
         return true
     }
 
@@ -116,7 +112,7 @@ class EmployeeDetailActivity : AppCompatActivity() {
 
             lifecycleScope.launch(Dispatchers.IO) {
                 // insertEmployee uses OnConflictStrategy.REPLACE, so this updates it!
-                db.employeeDao().insertEmployee(updatedEmployee)
+                employeeDao.insertEmployee(updatedEmployee)
 
                 withContext(Dispatchers.Main) {
                     Toast.makeText(this@EmployeeDetailActivity, "Changes Saved!", Toast.LENGTH_SHORT).show()
@@ -130,7 +126,7 @@ class EmployeeDetailActivity : AppCompatActivity() {
     private fun deleteEmployee() {
         employee?.let { currentEmp ->
             lifecycleScope.launch(Dispatchers.IO) {
-                db.employeeDao().deleteEmployee(currentEmp)
+                employeeDao.deleteEmployee(currentEmp)
                 withContext(Dispatchers.Main) {
                     Toast.makeText(this@EmployeeDetailActivity, "Employee Deleted", Toast.LENGTH_SHORT).show()
                     setResult(RESULT_OK)

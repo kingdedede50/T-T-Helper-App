@@ -22,6 +22,19 @@
         </activity>
 
         <activity
+            android:name=".InventoryListActivity"
+            android:label="Inventory Directory"
+            android:parentActivityName=".MainActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".MainActivity" />
+        </activity>
+        <activity
+            android:name=".AddInventoryActivity"
+            android:label="Add New Item"
+            android:parentActivityName=".InventoryListActivity" />
+        <activity
             android:name=".EmployeeListActivity"
             android:label="Employee Directory"
             android:parentActivityName=".MainActivity"

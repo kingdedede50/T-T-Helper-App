@@ -22,12 +22,9 @@ class EmployeeListActivity : AppCompatActivity() {
     private lateinit var adapter: EmployeeAdapter
 
     // 1. Initialize the Database
-    private val db by lazy {
-        Room.databaseBuilder(
-            applicationContext,
-            AppDatabase::class.java, "employee-database"
-        ).build()
-    }
+    private val database by lazy { AppDatabase.getDatabase(this) }
+    private val inventoryDao by lazy { database.inventoryDao() }
+    private val employeeDao by lazy { database.employeeDao() }
 
     // Launchers now just trigger a refresh from the database
     private val addEmployeeLauncher = registerForActivityResult(
@@ -74,7 +71,7 @@ class EmployeeListActivity : AppCompatActivity() {
     private fun refreshEmployeeList() {
         lifecycleScope.launch(Dispatchers.IO) {
             // Fetch from DB
-            val employeesFromDb = db.employeeDao().getAllEmployees()
+            val employeesFromDb = employeeDao.getAllEmployees()
 
             // Switch to Main thread to update the UI
             withContext(Dispatchers.Main) {
@@ -86,7 +83,7 @@ class EmployeeListActivity : AppCompatActivity() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.main_menu, menu)
+        menuInflater.inflate(R.menu.employee_list_menu, menu)
         return true
     }
 

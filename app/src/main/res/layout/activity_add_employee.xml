@@ -3,8 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:fitsSystemWindows="true">
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
@@ -31,23 +31,23 @@
             android:id="@+id/etEmployeeName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Full Name"
-            android:layout_marginTop="12dp" />
+            android:layout_marginTop="12dp"
+            android:hint="Full Name" />
 
         <EditText
             android:id="@+id/etEmployeePhone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:hint="Phone Number"
-            android:inputType="phone"
-            android:layout_marginTop="12dp" />
+            android:inputType="phone" />
 
         <Button
             android:id="@+id/btnSaveEmployee"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Save Employee"
-            android:layout_marginTop="32dp" />
+            android:layout_marginTop="32dp"
+            android:text="Save Employee" />
 
     </LinearLayout>
 </LinearLayout>
