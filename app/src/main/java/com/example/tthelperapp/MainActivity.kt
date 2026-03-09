@@ -23,15 +23,17 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        val manageEmployeeButton: Button = findViewById(R.id.button_manage_employee)
-        val manageInventoryButton: Button = findViewById(R.id.button_manage_inventory)
-
-        manageEmployeeButton.setOnClickListener {
+        findViewById<Button>(R.id.btnEmployeeList).setOnClickListener {
             val intent = Intent(this, EmployeeListActivity::class.java)
             startActivity(intent)
         }
 
-        manageInventoryButton.setOnClickListener {
+        findViewById<Button>(R.id.btnInventoryList).setOnClickListener {
+            val intent = Intent(this, InventoryListActivity::class.java )
+            startActivity(intent)
+        }
+
+        findViewById<Button>(R.id.btnInventoryLogging).setOnClickListener {
             val intent = Intent(this, InventoryListActivity::class.java )
             startActivity(intent)
         }

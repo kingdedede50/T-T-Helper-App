@@ -21,6 +21,14 @@ interface InventoryDao {
     @Update
     suspend fun update(item: InventoryItem): Int
 
+    // 1. Needed to load data into the Edit screen
+    @Query("SELECT * FROM inventory_table WHERE id = :id LIMIT 1")
+    suspend fun getItemById(id: Int): InventoryItem?
+
+    // 2. Needed to delete the item from the main list
+    @Delete
+    suspend fun delete(item: InventoryItem): Int
+
     @Insert
     suspend fun insertAudit(audit: InventoryAudit): Long // Room prefers returning the row ID
 

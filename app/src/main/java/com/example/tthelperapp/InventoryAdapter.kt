@@ -8,7 +8,9 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 
-class InventoryAdapter : ListAdapter<InventoryItem, InventoryAdapter.InventoryViewHolder>(InventoryDiffCallback()) {
+class InventoryAdapter(private val onItemClick: (InventoryItem) -> Unit) :
+    ListAdapter<InventoryItem, InventoryAdapter.InventoryViewHolder>(InventoryDiffCallback()) {
+
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): InventoryViewHolder {
         val view = LayoutInflater.from(parent.context)
@@ -19,6 +21,11 @@ class InventoryAdapter : ListAdapter<InventoryItem, InventoryAdapter.InventoryVi
     override fun onBindViewHolder(holder: InventoryViewHolder, position: Int) {
         val item = getItem(position)
         holder.bind(item)
+
+        // Add the click listener
+        holder.itemView.setOnClickListener {
+            onItemClick(item)
+        }
     }
 
     class InventoryViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {

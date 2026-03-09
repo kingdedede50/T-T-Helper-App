@@ -31,15 +31,23 @@
             app:layout_constraintVertical_bias="0.103" />
 
         <Button
-            android:id="@+id/button_ordering_calculator"
+            android:id="@+id/btnInventoryLogging"
             android:layout_width="300dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:text="@string/ordering_calculator"
+            android:text="@string/inventory_logging"
             android:textSize="25sp" />
 
         <Button
-            android:id="@+id/button_manage_dishes"
+            android:id="@+id/btnInventoryList"
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/inventory_list"
+            android:textSize="25sp" />
+
+        <Button
+            android:id="@+id/btnDishes"
             android:layout_width="300dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
@@ -47,15 +55,7 @@
             android:textSize="25sp" />
 
         <Button
-            android:id="@+id/button_manage_inventory"
-            android:layout_width="300dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:text="@string/manage_inventory"
-            android:textSize="25sp" />
-
-        <Button
-            android:id="@+id/button_manage_employee"
+            android:id="@+id/btnEmployeeList"
             android:layout_width="300dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
