@@ -34,7 +34,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.btnInventoryLogging).setOnClickListener {
-            val intent = Intent(this, InventoryListActivity::class.java )
+            val intent = Intent(this, InventoryLoggerActivity::class.java )
             startActivity(intent)
         }
     }

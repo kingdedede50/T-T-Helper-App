@@ -29,6 +29,9 @@ interface InventoryDao {
     @Delete
     suspend fun delete(item: InventoryItem): Int
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAllAudits(audits: List<InventoryAudit>): List<Long>
+
     @Insert
     suspend fun insertAudit(audit: InventoryAudit): Long // Room prefers returning the row ID
 
