@@ -1,6 +1,7 @@
-package com.example.tthelperapp
+package com.example.tthelperapp.database
 
 import androidx.room.*
+import com.example.tthelperapp.data.Employee
 
 @Dao
 interface EmployeeDao {

@@ -1,15 +1,27 @@
-package com.example.tthelperapp
+package com.example.tthelperapp.database
 
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-
-@Database(
-    entities = [Employee::class, InventoryItem::class, InventoryAudit::class],
-    version = 3 // Bump the version because we added a table!
+// Import all your new entities from the data package
+import com.example.tthelperapp.data.* @Database(
+    entities = [
+        Employee::class,
+        InventoryItem::class,
+        Vendor::class,
+        Category::class,
+        ItemUsage::class,
+        Order::class,
+        OrderDetail::class,
+        InventoryLog::class
+    ],
+    version = 4, // Bumped to 4 to ensure a fresh start with the new tables
+    exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
+
+    // You'll need to define DAOs for these new tables in your DAO file
     abstract fun employeeDao(): EmployeeDao
     abstract fun inventoryDao(): InventoryDao
 
@@ -18,15 +30,13 @@ abstract class AppDatabase : RoomDatabase() {
         private var INSTANCE: AppDatabase? = null
 
         fun getDatabase(context: Context): AppDatabase {
-            // If the INSTANCE is not null, then return it,
-            // if it is, then create the database
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
                     "tt_helper_database"
                 )
-                    .fallbackToDestructiveMigration() // Put it HERE once!
+                    .fallbackToDestructiveMigration()
                     .build()
                 INSTANCE = instance
                 instance

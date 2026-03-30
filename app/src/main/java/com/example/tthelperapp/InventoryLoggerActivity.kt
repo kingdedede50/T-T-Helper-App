@@ -7,11 +7,15 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.tthelperapp.data.InventoryLog
+import com.example.tthelperapp.database.AppDatabase
 import kotlinx.coroutines.launch
 
 class InventoryLoggerActivity : AppCompatActivity() {
 
     private val database by lazy { AppDatabase.getDatabase(this) }
+
+    // Ensure your LoggerAdapter is updated to accept List<InventoryItem>
     private val adapter = LoggerAdapter()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,7 +31,7 @@ class InventoryLoggerActivity : AppCompatActivity() {
         recycler.adapter = adapter
         recycler.layoutManager = LinearLayoutManager(this)
 
-        // Observe data to populate the list
+        // Observe flow from the new 'items' table
         lifecycleScope.launch {
             database.inventoryDao().getAllInventory().collect { items ->
                 adapter.submitList(items)
@@ -41,23 +45,29 @@ class InventoryLoggerActivity : AppCompatActivity() {
 
     private fun submitBatch() {
         val timestamp = System.currentTimeMillis()
-        val counts = adapter.currentCounts // Get the map from the adapter
+
+        // currentCounts should be Map<Int, Float> in your updated LoggerAdapter
+        val counts = adapter.currentCounts
 
         if (counts.isEmpty()) {
-            Toast.makeText(this, "No counts to log!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "No counts entered!", Toast.LENGTH_SHORT).show()
             return
         }
 
         lifecycleScope.launch {
-            // Create list of Audit objects
-            val audits = counts.map { (id, count) ->
-                InventoryAudit(itemId = id, count = count, date = timestamp)
+            // Mapping to the new InventoryLog entity
+            val logs = counts.map { (id, count) ->
+                InventoryLog(
+                    itemId = id,
+                    quantityRecorded = count,
+                    countDate = timestamp
+                )
             }
 
-            // Perform Batch Transaction
-            database.inventoryDao().insertAllAudits(audits)
+            // Use the updated DAO method
+            database.inventoryDao().insertAllLogs(logs)
 
-            Toast.makeText(this@InventoryLoggerActivity, "Logged ${audits.size} items", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this@InventoryLoggerActivity, "Logged ${logs.size} items", Toast.LENGTH_SHORT).show()
             finish()
         }
     }
