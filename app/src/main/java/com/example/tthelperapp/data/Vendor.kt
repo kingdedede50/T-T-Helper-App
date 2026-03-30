@@ -9,12 +9,15 @@ data class Vendor(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
 
+    @ColumnInfo(name = "name")
     val name: String,
 
-    val phone: String,
+    @ColumnInfo(name = "vendor_number") // Your new field for ordering
+    val vendorNumber: String? = null,
 
-    val email: String,
+    @ColumnInfo(name = "contact_info")
+    val contactInfo: String? = null,
 
     @ColumnInfo(name = "other_details")
-    val otherDetails: String?
+    val otherDetails: String? = null
 )

@@ -9,7 +9,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.tthelperapp.data.InventoryLog
 import com.example.tthelperapp.database.AppDatabase
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class InventoryLoggerActivity : AppCompatActivity() {
 
@@ -54,21 +56,29 @@ class InventoryLoggerActivity : AppCompatActivity() {
             return
         }
 
-        lifecycleScope.launch {
-            // Mapping to the new InventoryLog entity
-            val logs = counts.map { (id, count) ->
-                InventoryLog(
-                    itemId = id,
-                    quantityRecorded = count,
-                    countDate = timestamp
-                )
+        lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                val logs = counts.map { (id, count) ->
+                    InventoryLog(
+                        itemId = id,
+                        quantityRecorded = count,
+                        countDate = timestamp
+                    )
+                }
+
+                // Since insertLogsAndUpdateStock is now a non-suspend/synchronous method
+                // to avoid the KSP 'jvm signature V' error, we must call it on a background thread.
+                database.inventoryDao().insertLogsAndUpdateStock(logs)
+
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(this@InventoryLoggerActivity, "Inventory Updated!", Toast.LENGTH_SHORT).show()
+                    finish()
+                }
+            } catch (e: Exception) {
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(this@InventoryLoggerActivity, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+                }
             }
-
-            // Use the updated DAO method
-            database.inventoryDao().insertAllLogs(logs)
-
-            Toast.makeText(this@InventoryLoggerActivity, "Logged ${logs.size} items", Toast.LENGTH_SHORT).show()
-            finish()
         }
     }
 }
